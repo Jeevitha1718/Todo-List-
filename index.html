@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Meta -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Title -->
+  <title>To-Do List App</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* Import Google Font */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    /* Main Container */
+    .todo-container {
+      background: #fff;
+      padding: 25px 30px;
+      border-radius: 15px;
+      width: 400px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    /* Header */
+    .todo-header h1 {
+      text-align: center;
+      color: #333;
+      margin: 0;
+      font-size: 26px;
+      font-weight: 600;
+    }
+
+    .todo-header p {
+      text-align: center;
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    /* Input Section */
+    .input-group {
+      display: flex;
+      border: 2px solid #4CAF50;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    input {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+    }
+
+    #addBtn {
+      background: #4CAF50;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    #addBtn:hover {
+      background: #43a047;
+    }
+
+    /* Task List Section */
+    .todo-list-section h2 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #444;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    li {
+      background: #f9f9f9;
+      margin: 8px 0;
+      padding: 12px 15px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    li:hover {
+      transform: scale(1.02);
+      background: #f0f0f0;
+    }
+
+    li.completed {
+      text-decoration: line-through;
+      color: gray;
+      background: #d6ffd6;
+    }
+
+    /* Delete Button */
+    .delete {
+      background: #e53935;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.3s;
+    }
+
+    .delete:hover {
+      background: #c62828;
+    }
+
+    /* Footer */
+    .todo-footer {
+      margin-top: 15px;
+      font-size: 13px;
+      text-align: center;
+      color: #777;
+    }
+
+    /* Animation */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .counter {
+      text-align: center;
+      margin: 10px 0;
+      font-size: 14px;
+      color: #333;
+      background: #f1f1f1;
+      padding: 8px;
+      border-radius: 8px;
+    }
+
+    /* Filter Buttons */
+    .todo-filters {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .filter-btn {
+      background: #ddd;
+      border: none;
+      padding: 8px 15px;
+      margin: 0 5px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .filter-btn:hover {
+      background: #ccc;
+      transform: scale(1.05);
+    }
+
+    .filter-btn.active {
+      background: #4CAF50;
+      color: white;
+    }
+
+    /* Clear Completed Button */
+    .todo-clear {
+      text-align: center;
+      margin: 10px 0 20px;
+    }
+
+    #clearCompletedBtn {
+      background: #ff7043;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    #clearCompletedBtn:hover {
+      background: #e64a19;
+      transform: scale(1.05);
+    }
+
+    /* Light Theme */
+    body.light {
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      color: #333;
+    }
+
+    /* Dark Theme */
+    body.dark {
+      background: linear-gradient(135deg, #2c3e50, #4ca1af);
+      color: #f5f5f5;
+    }
+
+    body.dark .todo-container {
+      background: #222;
+      color: #f5f5f5;
+    }
+
+    #toggleThemeBtn {
+      background: #555;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #toggleThemeBtn:hover {
+      background: #333;
+    }
+
+    .theme-toggle {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="todo-container">
+    <header class="todo-header">
+      <h1>📝 My To-Do List</h1>
+      <p>Organize your daily tasks effectively</p>
+    </header>
+
+    <!-- Input Section -->
+    <section class="todo-input-section">
+      <div class="input-group">
+        <input type="text" id="taskInput" placeholder="Enter a new task..." aria-label="Task input">
+        <button id="addBtn">➕ Add Task</button>
+      </div>
+    </section>
+
+    <!-- Counter -->
+    <div id="counter" class="counter"></div>
+
+    <!-- Task List -->
+    <section class="todo-list-section">
+      <h2>Tasks</h2>
+      <ul id="taskList"></ul>
+    </section>
+
+    <!-- Footer -->
+    <footer class="todo-footer">
+      <p>✅ Double-click a task to mark it as completed</p>
+      <p>❌ Click the red button to delete a task</p>
+    </footer>
+
+    <!-- Filters -->
+    <section class="todo-filters">
+      <button class="filter-btn" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="completed">Completed</button>
+      <button class="filter-btn" data-filter="pending">Pending</button>
+    </section>
+
+    <!-- Clear Button -->
+    <section class="todo-clear">
+      <button id="clearCompletedBtn">🧹 Clear All Completed</button>
+    </section>
+
+    <!-- Theme Toggle -->
+    <div class="theme-toggle">
+      <button id="toggleThemeBtn">🌙 Dark Mode</button>
+    </div>
+  </div>
+
+  <script>
+    const taskInput = document.getElementById("taskInput");
+    const addBtn = document.getElementById("addBtn");
+    const taskList = document.getElementById("taskList");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const clearCompletedBtn = document.getElementById("clearCompletedBtn");
+    const toggleThemeBtn = document.getElementById("toggleThemeBtn");
+    const counterDiv = document.getElementById("counter");
+
+    // Load tasks on page load
+    window.onload = function () {
+      loadTasks();
+      updateCounter();
+      setActiveFilter("all");
+      loadTheme();
+    };
+
+    // Add Task
+    function addTask() {
+      if (taskInput.value.trim() === "") {
+        alert("Please enter a task!");
+        return;
+      }
+      createTaskElement(taskInput.value);
+      saveTasks();
+      updateCounter();
+      taskInput.value = "";
+    }
+
+    // Create Task Element
+    function createTaskElement(taskText, completed = false) {
+      let li = document.createElement("li");
+      li.textContent = taskText;
+
+      if (completed) li.classList.add("completed");
+
+      li.addEventListener("dblclick", function () {
+        li.classList.toggle("completed");
+        saveTasks();
+        updateCounter();
+        applyFilter(getActiveFilter());
+      });
+
+      let delBtn = document.createElement("button");
+      delBtn.textContent = "X";
+      delBtn.className = "delete";
+      delBtn.onclick = function () {
+        li.remove();
+        saveTasks();
+        updateCounter();
+      };
+
+      li.appendChild(delBtn);
+      taskList.appendChild(li);
+      applyFilter(getActiveFilter());
+    }
+
+    // Save to localStorage
+    function saveTasks() {
+      let tasks = [];
+      document.querySelectorAll("#taskList li").forEach(li => {
+        tasks.push({
+          text: li.firstChild.textContent,
+          completed: li.classList.contains("completed")
+        });
+      });
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+    }
+
+    // Load from localStorage
+    function loadTasks() {
+      let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+      tasks.forEach(task => createTaskElement(task.text, task.completed));
+    }
+
+    // Update Counter
+    function updateCounter() {
+      let total = document.querySelectorAll("#taskList li").length;
+      let completed = document.querySelectorAll("#taskList li.completed").length;
+      let pending = total - completed;
+
+      counterDiv.innerHTML = `<b>Total:</b> ${total} | <b>Completed:</b> ${completed} | <b>Pending:</b> ${pending}`;
+    }
+
+    // Filter
+    function applyFilter(filter) {
+      let tasks = document.querySelectorAll("#taskList li");
+      tasks.forEach(task => {
+        switch (filter) {
+          case "all": task.style.display = "flex"; break;
+          case "completed": task.style.display = task.classList.contains("completed") ? "flex" : "none"; break;
+          case "pending": task.style.display = task.classList.contains("completed") ? "none" : "flex"; break;
+        }
+      });
+    }
+
+    function setActiveFilter(filter) {
+      filterBtns.forEach(btn => btn.classList.remove("active"));
+      document.querySelector(`.filter-btn[data-filter="${filter}"]`).classList.add("active");
+      applyFilter(filter);
+    }
+
+    function getActiveFilter() {
+      let activeBtn = document.querySelector(".filter-btn.active");
+      return activeBtn ? activeBtn.dataset.filter : "all";
+    }
+
+    // Clear Completed
+    clearCompletedBtn.addEventListener("click", () => {
+      document.querySelectorAll("#taskList li.completed").forEach(li => li.remove());
+      saveTasks();
+      updateCounter();
+    });
+
+    // Filter Button Clicks
+    filterBtns.forEach(btn => btn.addEventListener("click", () => setActiveFilter(btn.dataset.filter)));
+
+    // Add Task on Enter
+    taskInput.addEventListener("keypress", function (e) {
+      if (e.key === "Enter") addTask();
+    });
+
+    addBtn.addEventListener("click", addTask);
+
+    // Theme Handling
+    function loadTheme() {
+      if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark");
+        toggleThemeBtn.textContent = "☀️ Light Mode";
+      } else {
+        document.body.classList.add("light");
+      }
+    }
+
+    toggleThemeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      document.body.classList.toggle("light");
+
+      if (document.body.classList.contains("dark")) {
+        toggleThemeBtn.textContent = "☀️ Light Mode";
+        localStorage.setItem("theme", "dark");
+      } else {
+        toggleThemeBtn.textContent = "🌙 Dark Mode";
+        localStorage.setItem("theme", "light");
+      }
+    });
+  </script>
+</body>
+</html>
